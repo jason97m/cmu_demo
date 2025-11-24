@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+{% block content %}
+<h2>Faculty Content Submission</h2>
+
+<form action="/faculty/submit" method="post">
+    <label>Course Code</label>
+    <input type="text" name="course" required>
+
+    <label>Content Text</label>
+    <textarea name="content" rows="6" required></textarea>
+
+    <button type="submit">Hash & Register</button>
+</form>
+
+{% if tx_hash %}
+<p><strong>Stored on Blockchain!</strong> TX: {{ tx_hash }}</p>
+{% endif %}
+{% endblock %}

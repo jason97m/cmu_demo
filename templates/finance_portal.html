@@ -1,0 +1,19 @@
+{% extends "base.html" %}
+{% block content %}
+<h2>Student Financial Office</h2>
+
+<form action="/finance/charge" method="post">
+    <label>Student Wallet</label>
+    <input type="text" name="wallet" required>
+
+    <label>Amount (CMU_CREDIT)</label>
+    <input type="number" name="amount" required>
+
+    <button type="submit">Issue Tuition Charge</button>
+</form>
+
+{% if invoice_tx %}
+<p>Invoice created on-chain: {{ invoice_tx }}</p>
+{% endif %}
+
+{% endblock %}

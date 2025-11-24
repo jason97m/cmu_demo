@@ -1,0 +1,31 @@
+{% extends "base.html" %}
+{% block content %}
+<h2>Student Portal</h2>
+
+<form action="/student/grade" method="post">
+    <label>Student Address</label>
+    <input type="text" name="student">
+
+    <label>Course Code</label>
+    <input type="text" name="course">
+
+    <button type="submit">View Grade</button>
+</form>
+
+{% if grade %}
+<p>Your grade: <strong>{{ grade }}</strong></p>
+{% endif %}
+
+<hr>
+
+<h3>Take Quiz</h3>
+<form action="/student/quiz" method="post">
+    <textarea name="answers" rows="5" required></textarea>
+    <button type="submit">Submit Quiz</button>
+</form>
+
+{% if quiz_tx %}
+<p>Quiz submitted on-chain: {{ quiz_tx }}</p>
+{% endif %}
+
+{% endblock %}
